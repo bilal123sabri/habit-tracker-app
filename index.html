@@ -1,0 +1,181 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Bilal Habit Studio</title>
+    <link rel="stylesheet" href="styles.css?v=mobile-table-restore-1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="App navigation">
+        <div class="brand">
+          <div class="brand-mark">CB</div>
+          <div>
+            <p>Creative Bilal</p>
+            <span>Habit Studio</span>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <a href="#dashboard" class="active">Dashboard</a>
+          <a href="#daily-grid">Daily Grid</a>
+          <a href="#weekly-panel">Weekly</a>
+          <a href="#monthly-panel">Monthly</a>
+        </nav>
+        <div class="side-note">
+          <span>Local first</span>
+          <strong>Your tracker saves in this browser.</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar" id="dashboard">
+          <div>
+            <p class="eyebrow">UGC discipline dashboard</p>
+            <h1>Creative Bilal Habit Studio</h1>
+          </div>
+          <div class="toolbar" aria-label="Tracker controls">
+            <label class="control">
+              <span>Month</span>
+              <span class="select-shell"><select id="monthSelect"></select></span>
+            </label>
+            <label class="control">
+              <span>Year</span>
+              <input id="yearInput" type="number" min="1900" max="2200" />
+            </label>
+            <button class="btn primary" id="saveSnapshot">Save</button>
+          </div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Progress summary">
+          <article class="metric spotlight">
+            <span>Total Progress</span>
+            <strong id="overallPercent">0%</strong>
+            <div class="meter"><i id="overallMeter"></i></div>
+            <small id="overallRatio">0 / 0 completed</small>
+          </article>
+          <article class="metric">
+            <span>Today</span>
+            <strong id="todayPercent">0%</strong>
+            <small id="todayLabel">No selected day</small>
+          </article>
+          <article class="metric">
+            <span>Best Habit</span>
+            <strong id="bestHabit">-</strong>
+            <small id="bestHabitMeta">0 completed</small>
+          </article>
+          <article class="metric">
+            <span>Daily Goal</span>
+            <strong><input id="dailyGoalInput" type="number" min="1" max="50" /></strong>
+            <small>Target completed habits per day</small>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel progress-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Daily percentage progress</p>
+                <h2 id="monthTitle">January 2026</h2>
+              </div>
+              <div class="panel-actions">
+                <span class="lock-note" id="futureLockNote">Future dates lock automatically</span>
+                <button class="btn ghost" id="markToday">Mark Today</button>
+              </div>
+            </div>
+            <div class="progress-stat-row">
+              <span><b id="activeDaysCount">0</b> active days</span>
+              <span><b id="bestDayLabel">None</b> best day</span>
+              <span><b id="lockedDaysCount">0</b> locked</span>
+            </div>
+            <div class="chart-bars" id="dailyBars" aria-label="Daily completion chart"></div>
+          </article>
+
+          <article class="panel leaderboard">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Top 10</p>
+                <h2>Most Consistent Habits</h2>
+              </div>
+            </div>
+            <div id="leaderboardList" class="rank-list"></div>
+          </article>
+        </section>
+
+        <section class="panel grid-panel" id="daily-grid">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Daily habits</p>
+              <h2>Monthly Tracking Grid</h2>
+            </div>
+            <div class="actions">
+              <button class="btn ghost" id="addHabit">Add Habit</button>
+              <button class="btn ghost" id="clearMonth">Clear Month</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="habitTable"></table>
+          </div>
+          <div class="mobile-habit-list" id="mobileHabitList"></div>
+        </section>
+
+        <section class="task-grid">
+          <article class="panel" id="weekly-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Weekly habits</p>
+                <h2>Week Focus</h2>
+              </div>
+              <button class="btn ghost" data-add-task="weekly">Add</button>
+            </div>
+            <label class="week-picker">
+              <span>Select week</span>
+              <span class="select-shell"><select id="weekSelect"></select></span>
+            </label>
+            <p class="task-progress" id="weeklyProgress">0 / 0 complete</p>
+            <div id="weeklyTasks" class="task-list"></div>
+          </article>
+
+          <article class="panel" id="monthly-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Monthly habits</p>
+                <h2>Monthly Reset</h2>
+              </div>
+              <button class="btn ghost" data-add-task="monthly">Add</button>
+            </div>
+            <p class="task-progress" id="monthlyProgress">0 / 0 complete</p>
+            <div id="monthlyTasks" class="task-list"></div>
+          </article>
+        </section>
+
+        <section class="panel utility-panel">
+          <div>
+            <p class="eyebrow">Data controls</p>
+            <h2>Export, Import, Reset</h2>
+          </div>
+          <div class="actions">
+            <button class="btn" id="exportCsv">Export CSV</button>
+            <button class="btn" id="exportJson">Export JSON</button>
+            <label class="btn file-btn">
+              Import JSON
+              <input id="importJson" type="file" accept="application/json" />
+            </label>
+            <button class="btn danger" id="resetData">Reset</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="taskTemplate">
+      <div class="task-row">
+        <input type="checkbox" />
+        <span contenteditable="true"></span>
+        <button type="button" aria-label="Delete task">x</button>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
